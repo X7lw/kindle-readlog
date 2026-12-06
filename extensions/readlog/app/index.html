@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>阅读统计</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="page">
+  <div id="top">
+    <div id="tabs"><span class="tab" id="tab-day" data-act="mode:day">日</span><span
+         class="tab" id="tab-week" data-act="mode:week">周</span><span
+         class="tab" id="tab-month" data-act="mode:month">月</span></div>
+    <div id="nav">
+      <span class="arrow" id="prev" data-act="step:-1">‹</span><span
+            id="period" data-act="today"></span><span
+            class="arrow" id="next" data-act="step:1">›</span>
+    </div>
+    <div id="close" data-act="close">×</div>
+  </div>
+  <div id="summary"></div>
+  <div id="chart"></div>
+  <div id="pager"></div>
+  <div id="foot"></div>
+  <div id="err"></div>
+</div>
+<script>
+// 出错时把信息显示在页面底部，方便排查
+window.onerror = function (msg, src, line) {
+  var f = document.getElementById("err");
+  if (f) f.innerHTML += "出错：" + msg + "（第 " + line + " 行）<br>";
+};
+</script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

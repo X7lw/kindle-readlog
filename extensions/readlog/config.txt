@@ -1,0 +1,39 @@
+# ReadLog 配置。改完保存后，在书库里点一下“阅读统计”即可生效。
+
+# 本机名字（只能用字母、数字、- 和 _）。留空会自动生成 kindle-XXXX。
+# 每台 Kindle 的名字必须不同。
+DEVICE_NAME=""
+
+# ---- WebDAV 同步（留空就不同步）----
+# 坚果云示例：地址 https://dav.jianguoyun.com/dav/readlog/
+#             密码要用“第三方应用密码”，不是登录密码
+# Nextcloud： https://你的域名/remote.php/dav/files/用户名/readlog/
+WEBDAV_URL=""
+WEBDAV_USER=""
+WEBDAV_PASS=""
+# Kindle 证书太旧导致 https 失败时改成 1（会跳过证书校验）
+WEBDAV_INSECURE=0
+
+# 自动同步最小间隔（秒）。有新阅读记录且连着 Wi-Fi 时会提前同步。
+SYNC_INTERVAL=3600
+
+# ---- 记录参数（一般不用改）----
+TICK=30
+GAP=120
+MIN_SESSION=60
+READER_PATTERN="reader"
+
+# 时区。界面日期按这个算；Kindle 系统时区不对时填 +0800 之类。留空用系统时区。
+TZ_OFFSET=""
+
+# ---- 界面 ----
+# 色块深浅分档（单位：分钟，空格分隔，个数随意）。
+# 默认：<30分 / 30分–1小时 / 1–1.5小时 / 1.5–2小时 / 2小时以上
+LEVELS="30 60 90 120"
+
+# 字体。auto = 跟随阅读器“Aa”里选的字体（自动识别不一定成功）；
+# 也可以填字体名（如 "Bookerly"、"STKaiti"），或者 /mnt/us/fonts/ 下某个字体文件的完整路径。
+FONT="auto"
+
+# 每页显示几本书。0 = 按屏幕高度自动。
+ROWS_PER_PAGE=0

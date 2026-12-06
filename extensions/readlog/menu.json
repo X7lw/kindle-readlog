@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "name": "阅读统计 ReadLog",
+      "priority": 0,
+      "items": [
+        {"name": "打开甘特图", "priority": 1, "action": "/bin/sh", "params": "/mnt/us/extensions/readlog/bin/ctl.sh open", "exitmenu": true},
+        {"name": "立即同步", "priority": 2, "action": "/bin/sh", "params": "/mnt/us/extensions/readlog/bin/ctl.sh sync", "exitmenu": false},
+        {"name": "状态", "priority": 3, "action": "/bin/sh", "params": "/mnt/us/extensions/readlog/bin/ctl.sh status", "exitmenu": false},
+        {"name": "安装 / 更新", "priority": 4, "action": "/bin/sh", "params": "/mnt/us/extensions/readlog/bin/ctl.sh install", "exitmenu": false},
+        {"name": "改完配置后重启", "priority": 5, "action": "/bin/sh", "params": "/mnt/us/extensions/readlog/bin/ctl.sh restart", "exitmenu": false},
+        {"name": "暂停记录", "priority": 6, "action": "/bin/sh", "params": "/mnt/us/extensions/readlog/bin/ctl.sh stop", "exitmenu": false},
+        {"name": "诊断（点完 45 秒内打开一本书）", "priority": 7, "action": "/bin/sh", "params": "/mnt/us/extensions/readlog/bin/ctl.sh diag", "exitmenu": false},
+        {"name": "卸载（保留记录）", "priority": 8, "action": "/bin/sh", "params": "/mnt/us/extensions/readlog/bin/ctl.sh uninstall", "exitmenu": false}
+      ]
+    }
+  ]
+}

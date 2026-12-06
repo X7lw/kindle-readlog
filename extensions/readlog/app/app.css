@@ -1,0 +1,101 @@
+/* 墨水屏：纯黑白灰、无动画、无阴影、大触控区域 */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-box-sizing: border-box; }
+html { font-size: 28px; }
+body {
+  background: #fff; color: #000;
+  font-family: "Amazon Ember", "Helvetica Neue", "STHeiti", "PingFang SC", sans-serif;
+  -webkit-user-select: none;
+}
+#page { padding: 0.9rem 1.2rem 0.8rem; }
+
+/* 顶部：紧凑的一行控制栏 + 一行汇总，把空间留给图表 */
+#top { position: relative; height: 2.4rem; }
+#tabs { position: absolute; left: 0; top: 0; z-index: 3; border: 2px solid #000; border-radius: 0.25rem; overflow: hidden; }
+.tab { display: inline-block; width: 2.8rem; height: 2.1rem; line-height: 2.1rem; text-align: center;
+       font-size: 0.85rem; border-left: 2px solid #000; }
+.tab:first-child { border-left: 0; }
+.tab.on { background: #000; color: #fff; font-weight: bold; }
+#nav { position: absolute; left: 27%; right: 27%; top: 0; z-index: 2; height: 2.2rem; line-height: 2.2rem; text-align: center; white-space: nowrap; }
+.arrow { display: inline-block; width: 2.6rem; height: 2.2rem; text-align: center; font-size: 1.4rem; vertical-align: top; }
+.arrow.off { color: #bbb; }
+#period { display: inline-block; min-width: 7.5rem; text-align: center; font-size: 0.85rem; font-weight: bold; }
+#close { position: absolute; z-index: 3; right: -0.5rem; top: -0.2rem; width: 2.6rem; height: 2.6rem;
+         font-size: 1.5rem; line-height: 2.4rem; text-align: center; }
+
+#summary { margin: 0.55rem 0 0.7rem; padding-bottom: 0.45rem; border-bottom: 3px solid #000; white-space: nowrap; }
+#summary .big { font-size: 1.35rem; font-weight: bold; }
+#summary .unit { font-size: 0.75rem; font-weight: bold; margin: 0 0.25rem 0 0.05rem; }
+#summary .meta { font-size: 0.72rem; color: #555; margin-left: 0.6rem; }
+
+/* 图表 */
+#chart { position: relative; }
+.axis { position: relative; height: 2.5rem; border-bottom: 1px solid #000; }
+.axis-day { height: 1.9rem; }
+.axis .col { position: absolute; bottom: 0.3rem; text-align: center; white-space: nowrap; }
+.axis .col i { display: block; font-style: normal; font-size: 0.56rem; color: #777; line-height: 0.9rem; }
+.axis .col b { display: inline-block; font-size: 0.82rem; font-weight: normal; line-height: 1.25rem;
+               min-width: 1.4rem; padding: 0 0.2rem; border-radius: 0.65rem; }
+.axis .col.wkend b, .axis .col.wkend i { color: #888; }
+.axis .col.today b { background: #000; color: #fff; font-weight: bold; }
+.axis .col.today i { color: #000; font-weight: bold; }
+.axis .hr { position: absolute; bottom: 0.3rem; width: 3rem; text-align: center; font-size: 0.72rem; color: #444; }
+.axis .hr small { font-size: 0.52rem; margin-left: 0.05rem; }
+
+.row { position: relative; height: 3.6rem; border-bottom: 1px solid #ccc; }
+.info { position: absolute; left: 0; top: 0.6rem; width: 25%; }
+.title { font-size: 0.82rem; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 0.5rem; }
+.sub .time { position: absolute; right: 0.6rem; top: 0; }
+.sub { position: relative; height: 1rem; margin-top: 0.45rem; font-size: 0.6rem; color: #555; white-space: nowrap; }
+.pbar { position: absolute; left: 0; top: 0.33rem; width: 3.6rem; height: 0.3rem; border: 1px solid #000; }
+.pbar i { position: absolute; left: 0; top: 0; bottom: 0; background: #000; }
+.pbar i.new { background: #888; }
+.sub .txt { position: absolute; left: 4rem; top: 0; }
+
+.track { position: absolute; left: 27%; right: 0; top: 0; bottom: 0; }
+.grid { position: absolute; top: 0; bottom: 0; border-left: 1px dotted #bbb; }
+.grid.wk { border-left: 1px solid #888; }
+.span { position: absolute; top: 2.05rem; height: 1px; background: #888; }
+.bar { position: absolute; top: 1.62rem; height: 0.5rem; min-width: 3px; }
+.tag { position: absolute; top: 0.72rem; font-size: 0.6rem; line-height: 0.7rem; text-align: center; white-space: nowrap; color: #000; }
+.tag.left { text-align: left; }
+.tag.gain { top: 2.2rem; font-size: 0.5rem; line-height: 0.6rem; color: #777; }
+
+.row.total { height: 2.3rem; border-top: 1px solid #000; border-bottom: 0; }
+.row.total .info { top: 0.65rem; }
+.row.total .title { font-size: 0.7rem; color: #666; font-weight: normal; }
+.row.total .sub { margin-top: 0.3rem; }
+.row.total .info { top: 0.35rem; }
+.wkspan { position: absolute; top: 1.7rem; height: 0.3rem; padding: 0 0.15rem; }
+.wkspan i { display: block; height: 0.3rem; border: 1px solid #666; border-top: 0; }
+.tag.sum { top: 0.85rem; font-size: 0.64rem; color: #666; }
+.row.hist { height: 4rem; }
+.yaxis { position: absolute; left: 0; width: 26%; top: 0.7rem; bottom: 0.45rem; }
+.ytick { position: absolute; right: 0; font-size: 0.5rem; line-height: 0.6rem; margin-bottom: -0.3rem; color: #888; }
+.plot { position: absolute; left: 0; right: 0; top: 0.7rem; bottom: 0.45rem; }
+.yline { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dotted #bbb; }
+.hbar { position: absolute; bottom: 0; background: #999; }
+.row.total .sub { color: #777; font-size: 0.58rem; }
+
+#pager { text-align: right; height: 2.4rem; line-height: 2.4rem; margin-top: 0.3rem; }
+#pager .pg { font-size: 0.7rem; color: #333; }
+
+.empty { padding: 4rem 0; text-align: center; color: #666; font-size: 0.9rem; }
+
+/* 底部 */
+#foot { margin-top: 0.4rem; font-size: 0.64rem; color: #555; line-height: 1.2rem; }
+#foot .legend span { display: inline-block; margin-right: 0.8rem; }
+#foot .legend .note { color: #777; }
+#foot .legend i { display: inline-block; width: 1rem; height: 0.55rem; margin-right: 0.25rem; vertical-align: middle; }
+
+/* 日视图：被折叠的时段 */
+.brk { position: absolute; top: 0.4rem; bottom: 0.4rem; border-left: 1px dashed #bbb; border-right: 1px dashed #bbb; }
+.axis .brkmark { margin-left: 0; text-align: center; color: #999; }
+
+/* 月视图：行更紧凑、条更厚 */
+.row.mrow { height: 2.7rem; }
+.mrow .info { top: 0.4rem; }
+.mrow .title { font-size: 0.74rem; font-weight: normal; }
+.mrow .sub { margin-top: 0.25rem; }
+.mrow .bar { top: 0.95rem; height: 0.8rem; }
+
+#err { font-size: 0.6rem; color: #000; font-weight: bold; margin-top: 0.4rem; }
