@@ -27,7 +27,7 @@
 |---|---|
 | Kindle 已越狱 | 程序需要在后台常驻，并读取系统的书库数据库 |
 | 能在书库里运行 `.sh` 脚本 | 也就是 scriptlet 功能，由越狱补丁（hotfix）或 KPM 提供 |
-| 固件 | 在 5.20.2.0.1 的 Kindle Paperwhite 上实测过；其他机型理论上可用，但未测试 |
+| 固件 | 在 5.20.2.0.1 的 Kindle Paperwhite、 5.19.2 的 Kindle Paperwhite 5 上实测过；其他机型理论上可用，但未测试 |
 | 同步（可选） | 一个 WebDAV 网盘账号 |
 
 **暂不支持**：Kindle 2026 款（KT7）、Scribe 3、Scribe Colorsoft 等使用 dm-verity 的新机型。
